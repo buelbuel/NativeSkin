@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Status: deferred proposal. Do not start implementation without the owner's approval.
+Phase 1 source review is complete. A standalone NativeSkin build includes the provider and selector from Phase 2 for [manual verification](forever.md). Consumer integrations and Blizzard skins remain planned. No existing product or release has changed.
 
 ## Phase 1 — shared architecture
 

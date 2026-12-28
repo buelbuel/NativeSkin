@@ -2,11 +2,16 @@
 
 **Modernize Blizzard's UI without replacing it.**
 
-NativeSkin is the proposed optional appearance addon for [NativeSuite](https://github.com/buelbuel/NativeSuite), targeting World of Warcraft: Forever.
+NativeSkin is an optional appearance addon for [NativeSuite](https://github.com/buelbuel/NativeSuite) on World of Warcraft: Forever.
 
-It will provide a single Native / Minimal / Modern appearance selection for installed NativeSuite addons and selected Blizzard interface elements. It will not replace Blizzard's interface, combat systems, inventory, Edit Mode or interaction handlers.
+**Development build.** You can save a global theme and see which addons have registered. The released NativeSuite 1.4 addons still use their own settings. None register yet, so changing themes in this build has no visible effect on them or on Blizzard artwork.
 
-**Status: design specification only.** No installable addon or release exists yet. NativeSuite 1.4 remains unchanged.
+## Try it in Forever
+
+1. Copy the inner `NativeSkin` folder into `Interface/AddOns`. Check that `NativeSkin/NativeSkin.toc` is directly inside AddOns.
+2. Enable NativeSkin and reload. Open **Settings → AddOns → NativeSuite → NativeSkin** or type `/nskin`.
+3. Choose an appearance. Native is the default. Reload to check that the choice persists. The setting is account-wide.
+4. Use **Participating addons** to see registered names in chat. With the current releases, expect **None registered**.
 
 ## NativeSuite
 
@@ -34,4 +39,4 @@ When NativeSkin is enabled, its active theme takes precedence over local appeara
 - [Implementation roadmap and safety](docs/roadmap.md)
 - [Development rules](AGENTS.md)
 
-The specification describes intended behavior, not verified Forever API capabilities.
+See the [Forever source review and manual checks](docs/forever.md) for what has been verified and what still needs in-game testing.

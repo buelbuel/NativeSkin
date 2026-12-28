@@ -1,6 +1,6 @@
 # NativeSuite 2.0 — product architecture
 
-Status: proposed design, 24 December 2026. No runtime changes are approved by this document.
+NativeSkin implements the settings group and version 1 appearance provider. The rest of the hierarchy and all consumer integrations are planned.
 
 ## Product boundaries
 
@@ -28,9 +28,11 @@ All four addon products have independent repositories, versions, ZIPs and enable
 
 ## Settings hierarchy
 
-Target Blizzard Settings → AddOns → NativeSuite, with pages for installed and enabled products and NativeInterface module subpages. NativeSkin offers the global Native / Minimal / Modern selector and concise status of its participating addons. Prefer native settings controls and existing slash commands, including /ni options and /ne. A new /nskin command may open the appearance page.
+Open **Settings → AddOns → NativeSuite → NativeSkin** with `/nskin`. Only participating products add pages. Existing releases keep their separate categories and commands.
 
-A shared root category is a logical grouping, not a dependency. Investigate actual Forever Settings APIs and category registration/lookup before implementation. Prefer an idempotent shared root registration helper used by whichever participating addon loads first. Keep the category handle in a tiny versioned suite namespace; register each child once and tolerate missing products. If native APIs do not support the desired nested structure, use the closest supported grouping without replacing Blizzard Settings. Do not invent category APIs. A mandatory NativeCore addon is explicitly not approved.
+Each adopting product can include [SuiteSettings.lua](../NativeSkin/SuiteSettings.lua) locally and call `ns.RegisterSuitePage(productName, build)` when ready. The first caller registers NativeSuite. The session-only global `NativeSuiteSettingsV1` holds the root, its layout, registration flag and pages by product name. Calling twice returns the same page and runs `build(page, layout)` once. The helper works independently of the appearance provider. No product loads another.
+
+NativeInterface can attach each module to its product page with `Settings.RegisterVerticalLayoutSubcategory(page, title)`. Keep direct navigation via `/ni options` and the product page. Forever can show all three levels, but its Settings search skips grandchildren. See the [source review](forever.md).
 
 ## Appearance ownership and precedence
 
@@ -45,25 +47,53 @@ Each standalone addon retains its local saved appearance preferences and renderi
 
 Never write the global theme into another addon's saved variables or simulate settings clicks to apply it. Compute effective appearance separately from local preference. While managed, local appearance controls should clearly say "Managed by NativeSkin" and not falsely suggest they change the active skin. Nonappearance settings remain editable: layout, enablement, docking, visibility, data options, bindings, timing, range indicators and similar behavior.
 
-When NativeSkin is disabled through Blizzard addon management and the UI is reloaded, participating addons restore their independently saved preferences. No special migration or reset is needed. A theme change should apply live where safely possible, otherwise defer until combat ends or clearly request a reload. Initial default: Native, consistent with the current suite; confirm before implementation if a different default is desired.
+When NativeSkin is disabled through Blizzard addon management and the UI is reloaded, participating addons restore their independently saved preferences. No special migration or reset is needed. A theme change should apply live where safely possible, otherwise defer until combat ends or clearly request a reload. Native is the default.
 
-## Integration contract (proposed, not implemented)
+## Optional appearance contract v1
 
-Use a tiny optional contract, not a framework. Illustrative Lua interface names below are design proposals, not existing APIs:
+[Provider.lua](../NativeSkin/Provider.lua) publishes `NativeSkin.apiVersion == 1` when the file loads. The only persisted field it writes is the account-wide `NativeSkinDB.theme`. Invalid or missing choices revert to `"native"`.
+
+- `NativeSkin:GetTheme()` returns the last activated ID or `nil` before activation. Activation requires saved variables, login and no combat lockdown. During combat the dropdown saves the latest request and the active ID stays unchanged until `PLAYER_REGEN_ENABLED`.
+- `NativeSkin:RegisterConsumer(addonID, applyAppearance)` accepts a nonempty string and a function. It returns false for invalid arguments. A stable addon ID gets one callback. The same function registers once, and a replacement takes its place. A ready provider can call it synchronously before returning true.
+- The callback gets only `"native"`, `"minimal"` or `"modern"`. Delivery happens once on registration or activation and on subsequent changes. Returning to the original choice during combat needs no redraw. Errors go to the client error handler and do not stop other consumers. Registration status counts listeners, regardless of rendering success.
+
+### Consumer discovery
+
+Initialize local settings and the renderer first. Use the local appearance until a supported ID arrives. Check for a compatible provider immediately. If absent, listen for `ADDON_LOADED` with the exact addon name `NativeSkin`, then repeat the check and unregister the listener. The provider publishes its methods before that event, so both handler orders work. No dependency or polling is needed. A late module can read its product's current effective theme when it initializes.
+
+For example, the following consumer-side pattern assumes the addon has already rendered its local appearance and defines `RenderAppearance` and `localAppearance`. It is not installed into the existing products.
 
 ```lua
--- Optional provider
-NativeSkin:GetTheme() -- "native", "minimal", or "modern"
-NativeSkin:RegisterConsumer(addonID, applyAppearance)
+local addonID = ...
+local supported = { native = true, minimal = true, modern = true }
+local override
+local function ApplyAppearance(id)
+    override = supported[id] and id or nil
+    RenderAppearance(override or localAppearance)
+end
 
--- Consumer, conceptually
-local effective = providerTheme or localSavedAppearance
-applyAppearance(effective)
+local function Connect()
+    local provider = NativeSkin
+    if type(provider) == "table" and provider.apiVersion == 1
+        and type(provider.RegisterConsumer) == "function" then
+        provider:RegisterConsumer(addonID, ApplyAppearance)
+    end
+end
+
+if NativeSkin then
+    Connect()
+else
+    local listener = CreateFrame("Frame")
+    listener:RegisterEvent("ADDON_LOADED")
+    listener:SetScript("OnEvent", function(self, event, name)
+        if name ~= "NativeSkin" then return end
+        self:UnregisterEvent(event)
+        Connect()
+    end)
+end
 ```
 
-The exact handshake must support either load order, optional dependencies only, late-loaded modules, a provider already present when a consumer initializes, consumers absent or disabled, and repeated registration without duplicate callbacks. Use normal addon loading events or a minimal discovery handshake. Register only static theme callbacks; never transmit unit data, pricing, secret values or protected attributes. Consumers validate supported theme IDs, apply existing renderers idempotently and gracefully fall back to local appearance when no compatible provider is present. One consumer failure must not block other addons. Theme notifications occur on changes, not every frame.
-
-NativeSkin may declare an optional dependency to improve ordering where justified, but no circular required dependency and no requirement to install all addons. Each standalone product remains fully usable without NativeSkin.
+Use a stable product folder name for `addonID`. Reuse the effective appearance for future renders. Never pass prices, unit data, secret values or protected attributes to the provider. Each product remains responsible for safety inside its renderer. Disabling NativeSkin and reloading clears the session override automatically.
 
 ## One cosmetic owner per region
 
