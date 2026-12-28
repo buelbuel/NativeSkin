@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: NativeSkin
-## Notes: Select the appearance for participating NativeSuite addons.
+## Notes: Choose a NativeSuite theme and style Blizzard menus, bags and bank artwork.
 ## Author: masHugac
 ## Version: 0.1.0-alpha.2
 ## SavedVariables: NativeSkinDB

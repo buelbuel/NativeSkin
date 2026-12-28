@@ -15,12 +15,22 @@ The baseline sources were [NativeInterface 3.4.2](https://github.com/buelbuel/Na
 
 [EventUtil.lua](https://github.com/Gethe/wow-ui-source/blob/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_SharedXML/EventUtil.lua#L67-L98) confirms immediate and delayed addon discovery and one-shot event callbacks. [Proxy settings](https://github.com/Gethe/wow-ui-source/blob/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_Settings_Shared/Blizzard_Setting.lua#L337-L362) support dynamic labels and defaults. The provider sends only a static theme ID.
 
+## Blizzard artwork
+
+- [Camelot Micro Menu](https://github.com/Gethe/wow-ui-source/tree/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_MicroMenu) supplies BorderArt and BackgroundArt. The shared button template keeps the idle background separate from the icon, pressed state and notification layers. The three-unit inset accounts for five units of overlap between neighboring buttons.
+- [Camelot bag buttons](https://github.com/Gethe/wow-ui-source/tree/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_MainMenuBarBagButtons) use a normal frame atlas separate from the icon, free-slot count and slot highlight. Only the manager's Bag Bar and BagSlotCluster buttons participate.
+- [Container and bank templates](https://github.com/Gethe/wow-ui-source/tree/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_UIPanels_Game) define the Combined Backpack, ContainerFrameContainer.ContainerFrames and BankFrame. The outer background and NineSlice are separate from portraits, contents and buttons. Both bag layouts exist at startup, so switching layouts needs no slot hooks.
+- [Generated region API](https://github.com/Gethe/wow-ui-source/blob/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_APIDocumentationGenerated/SimpleRegionAPIDocumentation.lua) marks alpha as potentially secret. Skip restricted alpha values. Cache only readable original decoration opacity and restore it on Native. New art uses textures with no input handlers.
+
 ## Manual checks in Forever
 
 ### Standalone build
 
 1. Enable only NativeSkin with fresh settings. Verify one NativeSuite group, one NativeSkin page, Native selected and no participants. Check the root Open button, `/nskin` and Settings search for “Global appearance”.
-2. Select Minimal, reload and reopen the page. Repeat for Modern. Reset the NativeSkin page to defaults and check Native after reload. Blizzard artwork should remain unchanged throughout.
+2. Select Minimal, reload and reopen the page. Repeat for Modern. Reset the NativeSkin page to defaults and check Native after reload. Verify Native restores each original surround without extra edges.
+3. Check Micro Menu hover, pressed, disabled and notification states. Open bags by key and mouse. Check empty and occupied bag slots, counts, highlights, gamepad navigation and Edit Mode orientation.
+4. Switch between combined and separate bags. Check portrait filters, search, sorting, item quality, drag/drop, locking, bank tabs and cost prompts. Repeat with NativeEconomy docked, including after reload and a UI scale change.
+
 ### Coordinated development builds
 
 1. Check each product alone, then all together, with and without NativeSkin. Verify one shared root and one page per product. With all four enabled, check for exactly three registered consumers. Open every NativeInterface module via the sidebar.

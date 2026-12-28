@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-The coordinated development sources implement Phases 1 and 2. [Live verification](forever.md) remains with the owner. The existing 1.4 release archives remain unchanged.
+The coordinated development sources cover Phases 1–3 and the inventory windows in Phase 4. [Live verification](forever.md) remains with the owner. The existing 1.4 release archives remain unchanged.
 
 ## Phase 1 — shared architecture
 
@@ -12,11 +12,11 @@ NativeSkin provides the global selection and participant list. NativeInterface, 
 
 ## Phase 3 — small Blizzard skins
 
-Start with Micro Menu and Bag Bar. They are the most obvious remaining mismatch when using the Modern action bars. Preserve icons, button states, tooltips, clicks, position, bag counts and Edit Mode where applicable. Add only visually necessary changes.
+NativeSkin changes the static Micro Menu and Bag Bar surrounds. Blizzard retains button states, tooltips, clicks, position, counts and Edit Mode.
 
 ## Phase 4 — inventory and tooltips
 
-Combined Backpack, individual bags if applicable, bank and tooltips. Reuse native controls, preserve slot quality, locked/quest/upgrade indicators, drag/drop, search, sort and highlights. Avoid recycled content and protected operations where unsafe.
+The Combined Backpack, separate bags and bank now use themed outer artwork. Item slots, quality and quest indicators, drag/drop, search, sorting and highlights remain native. General tooltip styling is still planned.
 
 ## Phase 5 — sensitive HUD elements
 

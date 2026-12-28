@@ -3,6 +3,7 @@ local events = CreateFrame("Frame")
 local consumers = {}
 local themes = { native = true, minimal = true, modern = true }
 local activeTheme
+local sizeEvents = { "UI_SCALE_CHANGED", "DISPLAY_SIZE_CHANGED", "EDIT_MODE_LAYOUTS_UPDATED" }
 
 -- Publish before ADDON_LOADED so earlier listeners can register regardless of
 -- dispatch order. Never deliver a default before saved variables are ready.
@@ -32,7 +33,13 @@ local function Refresh()
     events:UnregisterEvent("PLAYER_REGEN_ENABLED")
     if activeTheme ~= NativeSkinDB.theme then
         activeTheme = NativeSkinDB.theme
+        for _, event in ipairs(sizeEvents) do
+            if activeTheme == "modern" then events:RegisterEvent(event)
+            else events:UnregisterEvent(event) end
+        end
         xpcall(function() ns.ApplySkins(activeTheme) end, geterrorhandler())
+    elseif activeTheme == "modern" then
+        xpcall(ns.ResizeEdges, geterrorhandler())
     end
     -- A renderer can load another module while handling this notification.
     for _, id in ipairs(ns.Participants()) do
@@ -79,6 +86,9 @@ events:SetScript("OnEvent", function(self, event, name)
         end
     elseif event == "PLAYER_LOGIN" then
         self:UnregisterEvent(event)
+    elseif event ~= "PLAYER_REGEN_ENABLED" then
+        if not Deferred() then ns.ResizeEdges() end
+        return
     end
     local firstActivation = not activeTheme
     Refresh()

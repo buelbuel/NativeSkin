@@ -13,6 +13,10 @@ NativeSkin is an optional appearance addon for [NativeSuite](https://github.com/
 3. Choose an appearance. Native is the default. Reload to check that the choice persists. The setting is account-wide.
 4. Use **Participating addons** to see registered names in chat. Expect **None registered** when running alone and three names with all matching products enabled.
 
+## Blizzard artwork
+
+Native restores the original artwork. Minimal removes the decorative Micro Menu and Bag Bar surrounds and uses borderless inventory panels. Modern adds dark edges and charcoal panels. This includes the Combined Backpack, individual bags and bank. Blizzard still provides the slots, portraits, search, sort, feedback and item indicators. NativeEconomy keeps control of its launcher and docking.
+
 ## NativeSuite
 
 - [NativeEconomy](https://github.com/buelbuel/NativeEconomy) — economy, auction house and price history.

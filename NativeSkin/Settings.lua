@@ -13,7 +13,7 @@ local function Build(page, layout)
         Settings.VarType.String, "Global appearance", "native",
         function() return NativeSkinDB.theme end, ns.SetTheme)
     Settings.CreateDropdown(page, setting, Options,
-        "Only participating addons use this choice. Changes during combat apply after combat. Disable NativeSkin and reload to use local preferences.")
+        "Styles the Micro Menu, Bag Bar, bags, bank and participating addons. Changes during combat apply after combat. Disable NativeSkin and reload to use local preferences.")
 
     local function ListParticipants()
         local names = ns.Participants()
