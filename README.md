@@ -11,7 +11,7 @@ NativeSkin is an optional appearance addon for [NativeSuite](https://github.com/
 1. Copy the inner `NativeSkin` folder into `Interface/AddOns`. Check that `NativeSkin/NativeSkin.toc` is directly inside AddOns.
 2. Enable NativeSkin and reload. Open **Settings → AddOns → NativeSuite → NativeSkin** or type `/nskin`.
 3. Choose an appearance. Native is the default. Reload to check that the choice persists. The setting is account-wide.
-4. Use **Participating addons** to see registered names in chat. Expect **None registered** when running alone and three names with all matching products enabled.
+4. Use **Participating addons** to see registration, successful appearances and failures in chat. Expect three participants with all matching products. Choose **Retry** to reapply window art and retry failed participants.
 
 ## Blizzard artwork
 
@@ -21,7 +21,7 @@ Native restores the original artwork. Minimal removes the decorative Micro Menu 
 
 - [NativeEconomy](https://github.com/buelbuel/NativeEconomy) — economy, auction house and price history.
 - [NativeVersus](https://github.com/buelbuel/NativeVersus) — battleground awareness.
-- [NativeInterface](https://github.com/buelbuel/NativeInterface) — functional UI enhancements: Action Bars, Damage Meter, Minimap, Swing Timer, and proposed World Map.
+- [NativeInterface](https://github.com/buelbuel/NativeInterface) — functional UI enhancements: Action Bars, Damage Meter, Minimap, Swing Timer and World Map.
 - NativeSkin — optional suite-wide appearance control and cosmetic Blizzard skins.
 
 All addons remain independently installable. NativeSkin is not a mandatory core dependency.

@@ -5,12 +5,10 @@ local original, surfaces, edges, headers = {}, {}, {}, {}
 -- controls their visibility, state transitions and artwork.
 local function Suppress(art)
     if not art or (art.IsForbidden and art:IsForbidden()) then return false end
-    if original[art] == nil then
-        local alpha = art:GetAlpha()
-        if issecretvalue(alpha) then return false end
-        original[art] = alpha
-    end
-    art:SetAlpha(0)
+    local alpha = art:GetAlpha()
+    if issecretvalue(alpha) then return false end
+    if original[art] == nil then original[art] = alpha end
+    if alpha ~= 0 then art:SetAlpha(0) end
     return true
 end
 
@@ -22,10 +20,9 @@ local function Pixel(frame)
     return unit / scale
 end
 
-local function Surface(frame, inset)
+local function Surface(frame)
     local fill = frame:CreateTexture(nil, "BACKGROUND", nil, -7)
-    fill:SetPoint("TOPLEFT", frame, "TOPLEFT", inset, -inset)
-    fill:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -inset, inset)
+    fill:SetAllPoints(frame)
     fill:SetColorTexture(22/255, 23/255, 25/255, 1)
     surfaces[frame] = fill
     return fill
@@ -35,12 +32,6 @@ local function SizeEdge(frame, lines)
     local pixel = Pixel(frame)
     for i, line in ipairs(lines) do
         if i <= 2 then line:SetHeight(pixel) else line:SetWidth(pixel) end
-    end
-end
-
-function ns.ResizeEdges()
-    for frame, lines in pairs(edges) do
-        if not frame:IsForbidden() then SizeEdge(frame, lines) end
     end
 end
 
@@ -67,37 +58,16 @@ local function Edge(frame, anchor, modern)
     for _, line in ipairs(lines) do line:SetShown(modern) end
 end
 
-local function MicroButtons(modern)
-    if not MicroMenu or MicroMenu:IsForbidden() then return end
-    Suppress(MicroMenu.BorderArt)
-    Suppress(MicroMenu.BackgroundArt)
-    -- Forever overlaps the button bounds by five units. Inset the artwork
-    -- without shrinking the click targets or touching the pushed background.
-    for _, button in ipairs({MicroMenu:GetChildren()}) do
-        if not button:IsForbidden() and button.layoutIndex and button.PushedBackground
-            and Suppress(button.Background) then
-            local fill = surfaces[button] or Surface(button, 3)
-            fill:SetShown(modern)
-            Edge(button, fill, modern)
-        end
-    end
-end
-
-local function BagButtons(modern)
-    if not BagsBar or BagsBar:IsForbidden() or not MainMenuBarBagManager then return end
-    Suppress(BagsBar.BorderArt)
-    for _, button in MainMenuBarBagManager:EnumerateBagButtons() do
-        -- The normal atlas is the surround. The separate icon, slot highlight,
-        -- pushed atlas, fly-in animation and count belong to Blizzard.
-        local parent = not button:IsForbidden() and button:GetParent()
-        if parent and (parent == BagsBar or parent == BagSlotCluster)
-            and button.icon and Suppress(button:GetNormalTexture()) then
-            local fill = surfaces[button] or Surface(button, 1)
-            fill:SetAlpha(modern and 1 or .42)
-            fill:Show()
-            Edge(button, button.icon, modern)
-        end
-    end
+-- Containers only. Do not visit buttons, replace normal textures or touch
+-- interactive states, including during Edit Mode and bag layout changes.
+local function Bar(frame, modern)
+    if not frame or frame:IsForbidden() then return end
+    Suppress(frame.BorderArt)
+    if frame == MicroMenu then Suppress(frame.BackgroundArt) end
+    local fill = surfaces[frame]
+    if modern and not fill then fill = Surface(frame) end
+    if fill then fill:SetShown(modern) end
+    Edge(frame, frame, modern)
 end
 
 local function InventoryWindow(frame, modern)
@@ -117,7 +87,7 @@ local function InventoryWindow(frame, modern)
         Suppress(frame.Background1Slot)
     end
 
-    local fill = surfaces[frame] or Surface(frame, 0)
+    local fill = surfaces[frame] or Surface(frame)
     fill:SetAlpha(modern and 1 or .86)
     fill:Show()
     local header = headers[frame]
@@ -143,7 +113,7 @@ local function Inventory(modern)
     InventoryWindow(BankFrame, modern)
 end
 
-function ns.ApplySkins(theme)
+function ns.ApplySkins(theme, inventoryOnly)
     if theme == "native" then
         for art, alpha in pairs(original) do
             if not art.IsForbidden or not art:IsForbidden() then
@@ -160,7 +130,9 @@ function ns.ApplySkins(theme)
     end
 
     local modern = theme == "modern"
-    MicroButtons(modern)
-    BagButtons(modern)
+    if not inventoryOnly then
+        Bar(MicroMenu, modern)
+        Bar(BagsBar, modern)
+    end
     Inventory(modern)
 end

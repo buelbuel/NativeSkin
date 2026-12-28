@@ -15,11 +15,11 @@ NativeSuite
 │   ├── Damage Meter
 │   ├── Minimap
 │   ├── Swing Timer
-│   └── World Map (planned)
+│   └── World Map
 └── NativeSkin
 ```
 
-All four addon products have independent repositories, versions, ZIPs and enablement. NativeInterface keeps separately enabled modules. World Map is a proposed future functional module, not part of the current release and not a prerequisite for NativeSkin.
+All four addon products have independent repositories, versions, ZIPs and enablement. NativeInterface keeps separately enabled modules. The recovered World Map module owns its original-canvas navigation and frame artwork. NativeSkin only supplies the theme.
 
 - NativeEconomy owns market data, price charts, transactions, wealth, native AH and bag integration and its optional companion.
 - NativeVersus owns enemy raid-frame awareness, available PvP data, stable unit bindings and match history.
@@ -51,7 +51,7 @@ When NativeSkin is disabled through Blizzard addon management and the UI is relo
 
 - `NativeSkin:GetTheme()` returns the last activated ID or `nil` before activation. Activation requires saved variables, login and no combat lockdown. During combat the dropdown saves the latest request and the active ID stays unchanged until `PLAYER_REGEN_ENABLED`.
 - `NativeSkin:RegisterConsumer(addonID, applyAppearance)` accepts a nonempty string and a function. It returns false for invalid arguments. A stable addon ID gets one callback. The same function registers once, and a replacement takes its place. A ready provider can call it synchronously before returning true.
-- The callback gets only `"native"`, `"minimal"` or `"modern"`. Delivery happens once on registration or activation and on subsequent changes. Returning to the original choice during combat needs no redraw. Errors go to the client error handler and do not stop other consumers. Registration status counts listeners, regardless of rendering success.
+- The callback gets only `"native"`, `"minimal"` or `"modern"`. Delivery succeeds after the callback returns without an error or explicit false. A failed delivery invalidates the previous success. The same registration can retry, as can the Retry button. Repeated successful registrations skip rendering. Returning to the original choice during combat needs no redraw. Errors go to the client error handler and do not stop other consumers. The participant list distinguishes registered, applied and failed states.
 
 ### Consumer discovery
 

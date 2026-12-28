@@ -15,20 +15,11 @@ local function Build(page, layout)
     Settings.CreateDropdown(page, setting, Options,
         "Styles the Micro Menu, Bag Bar, bags, bank and participating addons. Changes during combat apply after combat. Disable NativeSkin and reload to use local preferences.")
 
-    local function ListParticipants()
-        local names = ns.Participants()
-        if #names == 0 then
-            print("NativeSkin | No addons have registered. Your choice is saved.")
-        else
-            print("NativeSkin | Registered addons: "..table.concat(names, ", "))
-        end
-    end
-    local function Status()
-        local count = #ns.Participants()
-        return count == 0 and "None registered" or "List in chat ("..count..")"
-    end
     layout:AddInitializer(CreateSettingsButtonInitializer("Participating addons",
-        Status, ListParticipants, "Show addons registered for appearance changes this session.", false))
+        "List in chat", ns.Report, "Show applied, failed and pending appearances.", false))
+    layout:AddInitializer(CreateSettingsButtonInitializer("Failed appearances", "Retry", function()
+        ns.SetTheme(NativeSkinDB.theme)
+    end, "Reapply window art and retry pending or failed addons. Successful addons keep their appearance.", false))
 end
 
 function ns.RegisterSettings()

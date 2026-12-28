@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-The coordinated development sources cover Phases 1–3 and the inventory windows in Phase 4. [Live verification](forever.md) remains with the owner. The existing 1.4 release archives remain unchanged.
+Further skins are on hold for the [stabilization audit](https://github.com/buelbuel/NativeSuite/blob/milestone/nativesuite-2/docs/stabilization-audit.md). The coordinated development sources cover Phases 1–3 and the inventory windows in Phase 4. [Live verification](forever.md) remains with the owner. The existing 1.4 release archives remain unchanged.
 
 ## Phase 1 — shared architecture
 
@@ -24,7 +24,7 @@ Unit Frames, raid frames and Quest Tracker. Scope cosmetics only and prioritize 
 
 ## Phase 6 — other Blizzard windows, only as needed
 
-Character, spellbook, professions, auction house, map and additional windows may be evaluated individually. No commitment to skin every window. World Map functional enhancement belongs to NativeInterface as an independently approved module. Never turn visual completion into an obligation to replace Blizzard systems.
+Character, spellbook, professions, auction house and additional windows may be evaluated individually. No commitment to skin every window. NativeInterface owns World Map navigation and artwork. Never turn visual completion into an obligation to replace Blizzard systems.
 
 ## Safety and performance
 

@@ -20,14 +20,14 @@ Use the canonical palette and apply only the tokens required for each region. Pr
 
 | Element | Native | Minimal | Modern |
 | --- | --- | --- | --- |
-| Action Bars | Original artwork | Borderless icons | Square icons, thin neutral edge |
+| Action Bars | Original artwork | Optional translucent backing | Optional charcoal backing |
 | Damage Meter | Original header/background | Transparent, optional headerless | Compact charcoal header and panel |
 | Minimap | Native artwork on existing module shape | No decorative edge | Thin dark edge |
 | Swing Timer | Native bevel | Reduced decoration | Flat slim track |
-| World Map (planned) | Original | Reduced decoration | Flat surfaces where safe |
+| World Map | Original viewport separator | No separator | Thin dark viewport edge |
 | Economy windows | Authentic inventory style | Reduced borders; readable surfaces | Integrated charcoal panel and navigation |
 | Enemy raid frames | Native raid appearance | Reduced decoration, range opacity | Thin neutral edge, flat health presentation where allowed |
-| Micro Menu / Bag Bar | Original | Borderless, native icons | Thin edges, restrained feedback |
+| Micro Menu / Bag Bar | Original | No outer surround | Charcoal surround with thin edges |
 | Bags / Bank | Original | Reduced framing | Compact charcoal, native slots |
 | Tooltips | Original | Reduced decoration | Flat, readable panel |
 | Unit Frames | Original | Reduced decoration | Cleaner chrome where safe |

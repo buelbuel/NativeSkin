@@ -13,7 +13,7 @@ function ns.RegisterSuitePage(build)
     if suite.pages[name] then return suite.pages[name] end
     local page, layout = Settings.RegisterVerticalLayoutSubcategory(suite.root, name)
     suite.pages[name] = page
-    build(page, layout)
+    xpcall(function() build(page, layout) end, geterrorhandler())
 
     local function Open()
         if InCombatLockdown() then
