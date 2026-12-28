@@ -1,6 +1,6 @@
 # NativeSuite 2.0 — product architecture
 
-NativeSkin implements the settings group and version 1 appearance provider. The rest of the hierarchy and all consumer integrations are planned.
+This repository documents NativeSkin’s side of the [NativeSuite 2.0 architecture](https://github.com/buelbuel/NativeSuite/blob/milestone/nativesuite-2/docs/architecture.md). All four products implement the same settings hierarchy and appearance contract directly.
 
 ## Product boundaries
 
@@ -28,11 +28,7 @@ All four addon products have independent repositories, versions, ZIPs and enable
 
 ## Settings hierarchy
 
-Open **Settings → AddOns → NativeSuite → NativeSkin** with `/nskin`. Only participating products add pages. Existing releases keep their separate categories and commands.
-
-Each adopting product can include [SuiteSettings.lua](../NativeSkin/SuiteSettings.lua) locally and call `ns.RegisterSuitePage(productName, build)` when ready. The first caller registers NativeSuite. The session-only global `NativeSuiteSettingsV1` holds the root, its layout, registration flag and pages by product name. Calling twice returns the same page and runs `build(page, layout)` once. The helper works independently of the appearance provider. No product loads another.
-
-NativeInterface can attach each module to its product page with `Settings.RegisterVerticalLayoutSubcategory(page, title)`. Keep direct navigation via `/ni options` and the product page. Forever can show all three levels, but its Settings search skips grandchildren. See the [source review](forever.md).
+Open **Settings → AddOns → NativeSuite → NativeSkin** with `/nskin`. Each product calls its local `ns.RegisterSuitePage(build)`. The first caller creates the NativeSuite root. The others attach their own pages to the shared handle. NativeInterface registers its modules under its own page. See the [Forever source review](forever.md) for navigation and search limits.
 
 ## Appearance ownership and precedence
 
@@ -59,41 +55,7 @@ When NativeSkin is disabled through Blizzard addon management and the UI is relo
 
 ### Consumer discovery
 
-Initialize local settings and the renderer first. Use the local appearance until a supported ID arrives. Check for a compatible provider immediately. If absent, listen for `ADDON_LOADED` with the exact addon name `NativeSkin`, then repeat the check and unregister the listener. The provider publishes its methods before that event, so both handler orders work. No dependency or polling is needed. A late module can read its product's current effective theme when it initializes.
-
-For example, the following consumer-side pattern assumes the addon has already rendered its local appearance and defines `RenderAppearance` and `localAppearance`. It is not installed into the existing products.
-
-```lua
-local addonID = ...
-local supported = { native = true, minimal = true, modern = true }
-local override
-local function ApplyAppearance(id)
-    override = supported[id] and id or nil
-    RenderAppearance(override or localAppearance)
-end
-
-local function Connect()
-    local provider = NativeSkin
-    if type(provider) == "table" and provider.apiVersion == 1
-        and type(provider.RegisterConsumer) == "function" then
-        provider:RegisterConsumer(addonID, ApplyAppearance)
-    end
-end
-
-if NativeSkin then
-    Connect()
-else
-    local listener = CreateFrame("Frame")
-    listener:RegisterEvent("ADDON_LOADED")
-    listener:SetScript("OnEvent", function(self, event, name)
-        if name ~= "NativeSkin" then return end
-        self:UnregisterEvent(event)
-        Connect()
-    end)
-end
-```
-
-Use a stable product folder name for `addonID`. Reuse the effective appearance for future renders. Never pass prices, unit data, secret values or protected attributes to the provider. Each product remains responsible for safety inside its renderer. Disabling NativeSkin and reloading clears the session override automatically.
+NativeEconomy, NativeVersus and NativeInterface use Forever’s `EventUtil.ContinueOnAddOnLoaded` to register one function per product with NativeSkin when available. They apply the local choice until the first valid global theme arrives. Each product computes the effective ID in its own SuiteSettings.lua and calls its own `ApplyAppearance(theme)`. Lazy windows read the same in-memory ID. A managed dropdown shows the active choice, rejects local writes and preserves the local preference on reset. Functional controls stay editable.
 
 ## One cosmetic owner per region
 

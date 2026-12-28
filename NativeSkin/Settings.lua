@@ -1,4 +1,4 @@
-local addon, ns = ...
+local _, ns = ...
 
 local function Options()
     local options = Settings.CreateControlTextContainer()
@@ -29,11 +29,10 @@ local function Build(page, layout)
     end
     layout:AddInitializer(CreateSettingsButtonInitializer("Participating addons",
         Status, ListParticipants, "Show addons registered for appearance changes this session.", false))
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("This build leaves Blizzard artwork unchanged."))
 end
 
 function ns.RegisterSettings()
-    local page = ns.RegisterSuitePage(addon, Build)
+    local page = ns.RegisterSuitePage(Build)
     SLASH_NATIVESKIN1 = "/nskin"
     SlashCmdList.NATIVESKIN = function()
         if InCombatLockdown() then

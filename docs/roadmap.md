@@ -1,14 +1,14 @@
 # Implementation roadmap
 
-Phase 1 source review is complete. A standalone NativeSkin build includes the provider and selector from Phase 2 for [manual verification](forever.md). Consumer integrations and Blizzard skins remain planned. No existing product or release has changed.
+The coordinated development sources implement Phases 1 and 2. [Live verification](forever.md) remains with the owner. The existing 1.4 release archives remain unchanged.
 
 ## Phase 1 — shared architecture
 
-Inspect current repositories and current Forever FrameXML/API. Validate shared Settings root, nesting and optional provider handshake with actual supported APIs. Specify ownership for each existing module. Keep standalone use intact. Do not introduce NativeCore unless separately approved after proving the optional approach insufficient.
+Reviewed Forever’s Settings APIs and established one shared category, direct product registration and explicit [ownership](architecture.md).
 
 ## Phase 2 — NativeSkin foundation
 
-Implement the optional standalone addon, Native / Minimal / Modern selection, saved preference, global appearance provider and concise participation status. Integrate NativeEconomy, NativeVersus and NativeInterface with the provider. Add Minimal renderers deliberately, rather than equating Minimal with the current Modern preset. Verify loading orders, disabling and reloading, local preference preservation, absence of other addons and switching outside combat. No new functional modules.
+NativeSkin provides the global selection and participant list. NativeInterface, NativeEconomy and NativeVersus each render Native, Minimal and Modern through their own effective appearance path. Local settings remain independent and NativeSkin is optional.
 
 ## Phase 3 — small Blizzard skins
 

@@ -1,6 +1,6 @@
 # Appearance system
 
-The current [NativeSuite visual specification](https://github.com/buelbuel/NativeSuite/blob/main/docs/ui-style.md) is the baseline. This document proposes extending it from two themes to three; do not silently change the released 1.4 palette or claim the existing addons support Minimal already.
+The [NativeSuite visual specification](https://github.com/buelbuel/NativeSuite/blob/milestone/nativesuite-2/docs/ui-style.md) is canonical. These notes describe skin boundaries and future candidates.
 
 ## Native
 
@@ -14,21 +14,7 @@ Remove unnecessary decorative artwork and borders. Use borderless icons, restrai
 
 Retain the successful compact charcoal NativeSuite 1.4 direction: square edges, dark integrated surfaces, small fonts, restrained gold accent, coherent tabs and controls. Avoid generic grey outlined desktop buttons, protruding close controls, detached tabs, large headings, excessive padding, heavy borders and gradients.
 
-Existing suite baseline tokens:
-
-| Token | Hex |
-| --- | --- |
-| Surface | #161719 |
-| Border | #08090B |
-| Header | #202226 |
-| Control | #26282D |
-| Input | #101114 |
-| Text | #E6E8EB |
-| Muted | #A9ADB3 |
-| Accent | #D4B878 |
-| Focus | #A6D9D9 |
-
-Use these as the starting point; review actual current addon values before implementation. Any palette refinements must be coordinated and documented. Use one physical pixel where the client safely supports it, otherwise one UI unit; approximately four-unit internal spacing and compact controls where layout permits. Preserve item quality, class, weapon, resource, currency and chart-series semantics. Maintain numeric alignment, hover and selection states. Do not change actual health or range to achieve a visual effect.
+Use the canonical palette and apply only the tokens required for each region. Preserve item quality, class, weapon, resource, currency and chart semantics.
 
 ## Component matrix
 

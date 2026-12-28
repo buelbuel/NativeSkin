@@ -2,7 +2,7 @@
 ## Title: NativeSkin
 ## Notes: Select the appearance for participating NativeSuite addons.
 ## Author: masHugac
-## Version: 0.1.0-alpha.1
+## Version: 0.1.0-alpha.2
 ## SavedVariables: NativeSkinDB
 
 SuiteSettings.lua

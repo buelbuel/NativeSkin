@@ -1,7 +1,7 @@
-local _, ns = ...
+local name, ns = ...
 
 -- Each participating product can ship this helper. Share only session handles.
-function ns.RegisterSuitePage(name, build)
+function ns.RegisterSuitePage(build)
     local suite = NativeSuiteSettingsV1
     if not suite then
         local root, layout = Settings.RegisterVerticalLayoutCategory("NativeSuite")
