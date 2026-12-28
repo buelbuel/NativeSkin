@@ -30,7 +30,10 @@ end
 local function Refresh()
     if Deferred() then return end
     events:UnregisterEvent("PLAYER_REGEN_ENABLED")
-    activeTheme = NativeSkinDB.theme
+    if activeTheme ~= NativeSkinDB.theme then
+        activeTheme = NativeSkinDB.theme
+        xpcall(function() ns.ApplySkins(activeTheme) end, geterrorhandler())
+    end
     -- A renderer can load another module while handling this notification.
     for _, id in ipairs(ns.Participants()) do
         Deliver(consumers[id])

@@ -7,4 +7,5 @@
 
 SuiteSettings.lua
 Settings.lua
+Skins.lua
 Provider.lua
