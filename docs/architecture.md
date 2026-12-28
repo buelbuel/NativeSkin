@@ -41,7 +41,7 @@ Each standalone addon retains its local saved appearance preferences and renderi
 | Enabled, Minimal | Minimal in all participating addons; selected Blizzard elements receive Minimal skins |
 | Enabled, Modern | Modern in all participating addons; selected Blizzard elements receive Modern skins |
 
-Never write the global theme into another addon's saved variables or simulate settings clicks to apply it. Compute effective appearance separately from local preference. While managed, local appearance controls should clearly say "Managed by NativeSkin" and not falsely suggest they change the active skin. Nonappearance settings remain editable: layout, enablement, docking, visibility, data options, bindings, timing, range indicators and similar behavior.
+Never write the global theme into another addon's saved variables or simulate settings clicks to apply it. Compute effective appearance separately from local preference. While managed, local appearance controls show the effective choice with a NativeSkin suffix and remain read-only. Keep proxy names and defaults static. Nonappearance settings remain editable: layout, enablement, docking, visibility, data options, bindings, timing, range indicators and similar behavior.
 
 When NativeSkin is disabled through Blizzard addon management and the UI is reloaded, participating addons restore their independently saved preferences. No special migration or reset is needed. A theme change should apply live where safely possible, otherwise defer until combat ends or clearly request a reload. Native is the default.
 
